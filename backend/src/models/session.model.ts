@@ -4,7 +4,6 @@ export interface UserSession {
   createdAt: Date;
 }
 
-// Active login sessions stored in memory (allows real server-side logout)
 const activeSessions: UserSession[] = [];
 
 export const createSession = (sessionId: string, userId: string): void => {

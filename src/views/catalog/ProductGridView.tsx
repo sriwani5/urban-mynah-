@@ -34,15 +34,13 @@ export const ProductGridView: React.FC = () => {
   return (
     <section className="w-full bg-[#FAF9F7] py-8 sm:py-12 px-4 sm:px-8">
       <div className="max-w-7xl mx-auto space-y-10">
-        
-        {/* 3-Column Product Grid matching Canva Layout */}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {displayedProducts.map((product) => (
             <ProductCardView key={product.id} product={product} />
           ))}
         </div>
 
-        {/* View More Button (Canva Slide 9) */}
         {hasMore && (
           <div className="flex justify-center pt-4 pb-2">
             <button

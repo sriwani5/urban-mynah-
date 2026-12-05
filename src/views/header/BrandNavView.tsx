@@ -7,16 +7,15 @@ export const BrandNavView: React.FC = () => {
 
   const handleSelectCategory = (cat: CategoryType) => {
     setActiveCategory(cat);
-    setSearchQuery(''); // Reset search to show full category
+    setSearchQuery('');
     window.scrollTo({ top: 350, behavior: 'smooth' });
   };
 
   return (
     <div className="w-full bg-white pt-6 pb-4 px-4 border-b border-[#EBEBEB]">
       <div className="max-w-7xl mx-auto flex flex-col items-center">
-        
-        {/* Brand Center: Logo & Name */}
-        <div 
+
+        <div
           onClick={() => {
             setActiveCategory('WALL HANGING');
             setSearchQuery('');
@@ -24,23 +23,22 @@ export const BrandNavView: React.FC = () => {
           }}
           className="cursor-pointer flex flex-col items-center mb-6 group select-none"
         >
-          {/* Bird Icon + Text Logo */}
+
           <div className="flex items-center gap-2">
-            <img 
-              src="/assets/canva/logo.png" 
+            <img
+              src="/assets/canva/logo.png"
               alt="Urban Mynah Logo"
               className="h-10 sm:h-12 object-contain"
               onError={(e) => {
-                // High-fidelity vector fallback if image is loading
+
                 (e.target as HTMLElement).style.display = 'none';
               }}
             />
           </div>
         </div>
 
-        {/* Categories Navigation Bar */}
-        <nav 
-          aria-label="Product Categories" 
+        <nav
+          aria-label="Product Categories"
           className="w-full flex items-center justify-start sm:justify-center gap-2 sm:gap-6 overflow-x-auto no-scrollbar py-2 text-xs font-semibold tracking-widest uppercase"
         >
           {CATEGORIES.map((cat) => {

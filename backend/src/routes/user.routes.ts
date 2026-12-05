@@ -10,7 +10,6 @@ import { authorizeRoles } from '../middlewares/role.middleware';
 
 const router = Router();
 
-// Accessible by any logged-in user (USER, MANAGER, ADMIN)
 router.get(
   '/dashboard',
   verifyToken,
@@ -18,7 +17,6 @@ router.get(
   getUserDashboard
 );
 
-// Accessible by MANAGER and ADMIN only
 router.get(
   '/manager',
   verifyToken,
@@ -26,7 +24,6 @@ router.get(
   getManagerDashboard
 );
 
-// Accessible by ADMIN only
 router.get('/', verifyToken, authorizeRoles('ADMIN'), getAllUsersList);
 router.patch('/:id/role', verifyToken, authorizeRoles('ADMIN'), changeUserRole);
 

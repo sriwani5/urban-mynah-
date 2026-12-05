@@ -6,11 +6,9 @@ import productRoutes from './routes/product.routes';
 
 const app = express();
 
-// Global middlewares
 app.use(cors());
 app.use(express.json());
 
-// Health check route
 app.get('/api/health', (_req: Request, res: Response) => {
   res.status(200).json({
     success: true,
@@ -18,12 +16,10 @@ app.get('/api/health', (_req: Request, res: Response) => {
   });
 });
 
-// API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/products', productRoutes);
 
-// Fallback for unknown routes
 app.use((_req: Request, res: Response) => {
   res.status(404).json({
     success: false,

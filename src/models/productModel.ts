@@ -1,7 +1,4 @@
-// Urban Mynah — Product Catalog & Data Models
-// Clean, simple, and human-friendly TypeScript code for placement and production
-
-export type CategoryType = 
+export type CategoryType =
   | 'WALL HANGING'
   | 'CANVAS PAINTING'
   | 'ACCESORIES'
@@ -10,7 +7,6 @@ export type CategoryType =
 
 export type BadgeType = 'Bestseller' | 'Latest release' | 'Most liked' | null;
 
-// Product interface defining properties of handcrafted items
 export interface Product {
   id: string;
   name: string;
@@ -28,7 +24,6 @@ export interface Product {
   inStock: boolean;
 }
 
-// Shopping cart item
 export interface CartItem {
   product: Product;
   quantity: number;
@@ -36,15 +31,13 @@ export interface CartItem {
   customNote?: string;
 }
 
-// Sorting options
-export type SortOption = 
+export type SortOption =
   | 'DEFAULT'
   | 'PRICE_LOW_HIGH'
   | 'PRICE_HIGH_LOW'
   | 'RATING'
   | 'NAME_A_Z';
 
-// Filter state options
 export interface FilterOptions {
   category: CategoryType | 'ALL';
   minPrice: number;
@@ -53,7 +46,6 @@ export interface FilterOptions {
   selectedBadge: BadgeType | 'ALL';
 }
 
-// Navigation categories
 export const CATEGORIES: CategoryType[] = [
   'WALL HANGING',
   'CANVAS PAINTING',
@@ -62,9 +54,8 @@ export const CATEGORIES: CategoryType[] = [
   'MISCELLANEOUS'
 ];
 
-// Product catalog populated with client photographs
 export const CANVA_PRODUCTS: Product[] = [
-  // ================= WALL HANGINGS =================
+
   {
     id: 'wh-1',
     name: 'HOUSE SHAPED WALL HANGING',
@@ -215,7 +206,6 @@ export const CANVA_PRODUCTS: Product[] = [
     inStock: true
   },
 
-  // ================= CANVAS PAINTING =================
   {
     id: 'cp-1',
     name: 'ITACHI-INSPIRED PAINTING',
@@ -307,7 +297,6 @@ export const CANVA_PRODUCTS: Product[] = [
     inStock: true
   },
 
-  // ================= BOOKMARKS =================
   {
     id: 'bm-1',
     name: 'GOJO SATORU ARTISAN BOOKMARK',
@@ -399,7 +388,6 @@ export const CANVA_PRODUCTS: Product[] = [
     inStock: true
   },
 
-  // ================= ACCESORIES =================
   {
     id: 'acc-1',
     name: 'PURPLE PEARL BANGLES',
@@ -456,7 +444,6 @@ export const CANVA_PRODUCTS: Product[] = [
     inStock: true
   },
 
-  // ================= MISCELLANEOUS =================
   {
     id: 'misc-1',
     name: 'HANDMADE MINIATURE FAIRY DOLL',

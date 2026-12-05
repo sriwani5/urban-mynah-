@@ -3,14 +3,14 @@ import { X, Search, ArrowRight } from 'lucide-react';
 import { useShopController } from '../../controllers/useShopController';
 
 export const SearchModalView: React.FC = () => {
-  const { 
-    isSearchOpen, 
-    setIsSearchOpen, 
-    searchQuery, 
-    setSearchQuery, 
-    filteredProducts, 
+  const {
+    isSearchOpen,
+    setIsSearchOpen,
+    searchQuery,
+    setSearchQuery,
+    filteredProducts,
     openProductDetail,
-    setActiveCategory 
+    setActiveCategory
   } = useShopController();
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -25,12 +25,11 @@ export const SearchModalView: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-start justify-center p-4 pt-16 sm:pt-24">
-      <div 
+      <div
         className="w-full max-w-2xl bg-white shadow-2xl rounded-xs overflow-hidden animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        
-        {/* Search Input Bar */}
+
         <div className="p-4 sm:p-5 border-b border-[#E0E0E0] bg-[#EFEFEF] flex items-center gap-3">
           <Search className="w-5 h-5 text-gray-500 flex-shrink-0" />
           <input
@@ -57,7 +56,6 @@ export const SearchModalView: React.FC = () => {
           </button>
         </div>
 
-        {/* Quick Tag Pills */}
         <div className="p-3 bg-white border-b border-[#F0F0F0] flex items-center gap-2 overflow-x-auto no-scrollbar text-[11px] font-bold tracking-wider uppercase text-gray-600">
           <span className="text-gray-400">QUICK:</span>
           {['WALL HANGING', 'CANVAS PAINTING', 'ACCESORIES', 'BOOKMARKS'].map((cat) => (
@@ -75,7 +73,6 @@ export const SearchModalView: React.FC = () => {
           ))}
         </div>
 
-        {/* Search Results Preview */}
         <div className="max-h-96 overflow-y-auto p-4 divide-y divide-gray-100">
           {filteredProducts.length === 0 ? (
             <div className="py-8 text-center text-xs text-gray-400 uppercase tracking-widest">
@@ -92,9 +89,9 @@ export const SearchModalView: React.FC = () => {
                 className="py-3 flex items-center justify-between gap-3 hover:bg-[#F9F9F9] px-2 rounded-xs cursor-pointer group"
               >
                 <div className="flex items-center gap-3">
-                  <img 
-                    src={p.image} 
-                    alt={p.name} 
+                  <img
+                    src={p.image}
+                    alt={p.name}
                     className="w-12 h-12 object-cover rounded-xs border border-gray-200"
                   />
                   <div>
@@ -116,7 +113,6 @@ export const SearchModalView: React.FC = () => {
           )}
         </div>
 
-        {/* Footer */}
         <div className="p-3 bg-[#FAF9F7] border-t border-[#EAEAEA] text-center text-[10px] text-gray-400 font-mono">
           Press ESC to exit search
         </div>

@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useMemo, createContext, useContext, ReactNode } from 'react';
-import { 
-  Product, 
-  CategoryType, 
-  CartItem, 
-  SortOption, 
-  FilterOptions, 
-  CANVA_PRODUCTS 
+import {
+  Product,
+  CategoryType,
+  CartItem,
+  SortOption,
+  FilterOptions,
+  CANVA_PRODUCTS
 } from '../models/productModel';
 import {
   NewProductInput,
@@ -14,13 +14,11 @@ import {
   publishProductApi,
 } from '../models/productApiModel';
 
-// Type definition for everything our shop context provides to components
 interface ShopContextType {
-  // Navigation & Category
+
   activeCategory: CategoryType;
   setActiveCategory: (category: CategoryType) => void;
 
-  // Selected Product for Quick Detail Modal
   selectedProduct: Product | null;
   detailImageIndex: number;
   openProductDetail: (product: Product) => void;
@@ -29,7 +27,6 @@ interface ShopContextType {
   nextDetailImage: () => void;
   prevDetailImage: () => void;
 
-  // Shopping Cart
   cart: CartItem[];
   addToCart: (product: Product, quantity?: number, selectedSize?: string, customNote?: string) => void;
   removeFromCart: (productId: string) => void;
@@ -38,12 +35,10 @@ interface ShopContextType {
   cartTotal: number;
   cartItemCount: number;
 
-  // Wishlist / Saved Items
   wishlist: string[];
   toggleWishlist: (productId: string) => void;
   isWishlisted: (productId: string) => boolean;
 
-  // Modal Popups (open/close flags)
   isCartOpen: boolean;
   setIsCartOpen: (isOpen: boolean) => void;
   isSearchOpen: boolean;
@@ -59,7 +54,6 @@ interface ShopContextType {
   customisationProduct: Product | null;
   openCustomisation: (product?: Product) => void;
 
-  // Search & Filter Controls
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   sortOption: SortOption;
@@ -68,20 +62,17 @@ interface ShopContextType {
   setFilterOptions: React.Dispatch<React.SetStateAction<FilterOptions>>;
   resetFilters: () => void;
 
-  // Processed Products
   filteredProducts: Product[];
   allProducts: Product[];
   publishNewProduct: (token: string, input: NewProductInput) => Promise<{ success: boolean; message?: string }>;
   removeCatalogProduct: (token: string, productId: string) => Promise<{ success: boolean; message?: string }>;
 
-  // Notification Toast
   toastMessage: string | null;
   showToast: (message: string) => void;
 }
 
 const ShopContext = createContext<ShopContextType | undefined>(undefined);
 
-// Default filter values
 const DEFAULT_FILTERS: FilterOptions = {
   category: 'ALL',
   minPrice: 0,
@@ -91,10 +82,9 @@ const DEFAULT_FILTERS: FilterOptions = {
 };
 
 export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  // Current selected category tab (starts on WALL HANGING like Canva design)
+
   const [activeCategory, setActiveCategory] = useState<CategoryType>('WALL HANGING');
 
-  // Dynamic catalog updates from backend (Admin-added & Admin-deleted products)
   const [customProducts, setCustomProducts] = useState<Product[]>([]);
   const [deletedProductIds, setDeletedProductIds] = useState<string[]>([]);
 
@@ -137,11 +127,9 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     return { success: result.success, message: result.message };
   };
 
-  // Currently opened product in the preview modal
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [detailImageIndex, setDetailImageIndex] = useState<number>(0);
 
-  // Load cart from localStorage so items persist on page refresh
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const savedData = localStorage.getItem('urban_mynah_cart_v1');
@@ -156,7 +144,6 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   });
 
-  // Load wishlist from localStorage
   const [wishlist, setWishlist] = useState<string[]>(() => {
     try {
       const savedWishlist = localStorage.getItem('urban_mynah_wishlist_v1');
@@ -168,7 +155,6 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   });
 
-  // Modal open/close state flags
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -177,15 +163,12 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [isCustomisationOpen, setIsCustomisationOpen] = useState(false);
   const [customisationProduct, setCustomisationProduct] = useState<Product | null>(null);
 
-  // Search input and sorting states
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOption, setSortOption] = useState<SortOption>('DEFAULT');
   const [filterOptions, setFilterOptions] = useState<FilterOptions>(DEFAULT_FILTERS);
 
-  // Little popup toast notification at bottom of screen
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Save cart to localStorage whenever it changes
   useEffect(() => {
     try {
       localStorage.setItem('urban_mynah_cart_v1', JSON.stringify(cart));
@@ -194,7 +177,6 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   }, [cart]);
 
-  // Save wishlist to localStorage whenever it changes
   useEffect(() => {
     try {
       localStorage.setItem('urban_mynah_wishlist_v1', JSON.stringify(wishlist));
@@ -203,7 +185,6 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   }, [wishlist]);
 
-  // Helper to show a toast message for 3 seconds
   const showToast = (message: string) => {
     setToastMessage(message);
     setTimeout(() => {
@@ -211,25 +192,21 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }, 3000);
   };
 
-  // Open detail modal for a specific product
   const openProductDetail = (product: Product) => {
     setSelectedProduct(product);
     setDetailImageIndex(0);
   };
 
-  // Close detail modal
   const closeProductDetail = () => {
     setSelectedProduct(null);
   };
 
-  // Open customisation modal while remembering which product the user clicked
   const openCustomisation = (product?: Product) => {
     setCustomisationProduct(product || null);
     setSelectedProduct(null);
     setIsCustomisationOpen(true);
   };
 
-  // Carousel controls for detail modal
   const nextDetailImage = () => {
     if (!selectedProduct || selectedProduct.gallery.length <= 1) return;
     setDetailImageIndex((current) => (current + 1) % selectedProduct.gallery.length);
@@ -237,26 +214,24 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const prevDetailImage = () => {
     if (!selectedProduct || selectedProduct.gallery.length <= 1) return;
-    setDetailImageIndex((current) => 
+    setDetailImageIndex((current) =>
       current === 0 ? selectedProduct.gallery.length - 1 : current - 1
     );
   };
 
-  // Add item to cart (or increase quantity if already present)
   const addToCart = (product: Product, quantity = 1, selectedSize?: string, customNote?: string) => {
     setCart((currentCart) => {
       const existingIndex = currentCart.findIndex(item => item.product.id === product.id);
-      
+
       if (existingIndex > -1) {
-        // Product already in cart -> increment quantity
+
         const updatedCart = [...currentCart];
         updatedCart[existingIndex].quantity += quantity;
         if (customNote) updatedCart[existingIndex].customNote = customNote;
         if (selectedSize) updatedCart[existingIndex].selectedSize = selectedSize;
         return updatedCart;
       }
-      
-      // New product -> add to list
+
       return [...currentCart, { product, quantity, selectedSize, customNote }];
     });
 
@@ -264,13 +239,11 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setIsCartOpen(true);
   };
 
-  // Remove single product from cart
   const removeFromCart = (productId: string) => {
     setCart((currentCart) => currentCart.filter(item => item.product.id !== productId));
     showToast('Item removed from cart.');
   };
 
-  // Change quantity (+1 or -1). If quantity becomes 0, remove the item
   const updateQuantity = (productId: string, change: number) => {
     setCart((currentCart) => {
       return currentCart.map(item => {
@@ -283,12 +256,10 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     });
   };
 
-  // Empty the entire cart
   const clearCart = () => {
     setCart([]);
   };
 
-  // Total amount in rupees
   const cartTotal = useMemo(() => {
     return cart.reduce((total, item) => {
       const price = item?.product?.price || 0;
@@ -297,12 +268,10 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }, 0);
   }, [cart]);
 
-  // Total count of physical items in cart
   const cartItemCount = useMemo(() => {
     return cart.reduce((totalCount, item) => totalCount + (item?.quantity || 0), 0);
   }, [cart]);
 
-  // Add or remove product from wishlist
   const toggleWishlist = (productId: string) => {
     setWishlist((currentWishlist) => {
       const isAlreadySaved = currentWishlist.includes(productId);
@@ -318,57 +287,51 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const isWishlisted = (productId: string) => wishlist.includes(productId);
 
-  // Reset all search and filter parameters back to defaults
   const resetFilters = () => {
     setFilterOptions(DEFAULT_FILTERS);
     setSearchQuery('');
     setSortOption('DEFAULT');
   };
 
-  // Filter and sort products based on user selections
   const filteredProducts = useMemo(() => {
     return allProducts.filter((product) => {
-      // 1. Filter by category
+
       if (filterOptions.category !== 'ALL') {
         if (product.category !== filterOptions.category) return false;
       } else {
-        // If not searching, show items matching active category
+
         if (product.category !== activeCategory && !searchQuery.trim()) {
           return false;
         }
       }
 
-      // 2. Filter by search text
       if (searchQuery.trim()) {
         const text = searchQuery.toLowerCase();
         const matchesName = product.name.toLowerCase().includes(text);
         const matchesDesc = product.description.toLowerCase().includes(text);
         const matchesMaterials = product.materials.toLowerCase().includes(text);
         const matchesCategory = product.category.toLowerCase().includes(text);
-        
+
         if (!matchesName && !matchesDesc && !matchesMaterials && !matchesCategory) {
           return false;
         }
       }
 
-      // 3. Filter by price range
       if (product.price < filterOptions.minPrice || product.price > filterOptions.maxPrice) {
         return false;
       }
 
-      // 4. Filter by stock status
       if (filterOptions.inStockOnly && !product.inStock) {
         return false;
       }
 
-      // 5. Filter by badge tag (e.g. Bestseller, Latest release)
       if (filterOptions.selectedBadge !== 'ALL' && product.tag !== filterOptions.selectedBadge) {
         return false;
       }
 
       return true;
     }).sort((first, second) => {
-      // Sort logic
+
       switch (sortOption) {
         case 'PRICE_LOW_HIGH':
           return first.price - second.price;
@@ -440,7 +403,6 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   );
 };
 
-// Custom hook to consume shop context in any view component
 export const useShopController = (): ShopContextType => {
   const context = useContext(ShopContext);
   if (!context) {

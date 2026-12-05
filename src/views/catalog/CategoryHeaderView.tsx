@@ -4,13 +4,13 @@ import { useShopController } from '../../controllers/useShopController';
 import { SortOption } from '../../models/productModel';
 
 export const CategoryHeaderView: React.FC = () => {
-  const { 
-    activeCategory, 
-    sortOption, 
-    setSortOption, 
-    setIsFilterOpen, 
+  const {
+    activeCategory,
+    sortOption,
+    setSortOption,
+    setIsFilterOpen,
     filterOptions,
-    searchQuery 
+    searchQuery
   } = useShopController();
 
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false);
@@ -23,7 +23,6 @@ export const CategoryHeaderView: React.FC = () => {
     { label: 'Product Name (A to Z)', value: 'NAME_A_Z' },
   ];
 
-  // Pluralized category display name matching Canva slides
   const getDisplayName = () => {
     if (searchQuery.trim()) {
       return `SEARCH RESULTS FOR "${searchQuery.toUpperCase()}"`;
@@ -32,26 +31,23 @@ export const CategoryHeaderView: React.FC = () => {
     return activeCategory;
   };
 
-  const hasActiveFilters = 
-    filterOptions.category !== 'ALL' || 
-    filterOptions.minPrice > 0 || 
-    filterOptions.maxPrice < 2000 || 
-    filterOptions.inStockOnly || 
+  const hasActiveFilters =
+    filterOptions.category !== 'ALL' ||
+    filterOptions.minPrice > 0 ||
+    filterOptions.maxPrice < 2000 ||
+    filterOptions.inStockOnly ||
     filterOptions.selectedBadge !== 'ALL';
 
   return (
     <div className="w-full bg-white pt-10 pb-6 px-4 sm:px-8 border-b border-[#F0F0F0] relative z-20">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        
-        {/* Left: Category Title in clean uppercase with wide spacing */}
+
         <h2 className="text-sm sm:text-base font-bold text-[#1C1C1A] tracking-super uppercase">
           {getDisplayName()}
         </h2>
 
-        {/* Right: SORT and FILTER controls */}
         <div className="flex items-center gap-6 text-xs font-semibold text-[#1C1C1A] tracking-wider uppercase">
-          
-          {/* SORT Button & Dropdown */}
+
           <div className="relative">
             <button
               onClick={() => setIsSortDropdownOpen(!isSortDropdownOpen)}
@@ -61,12 +57,11 @@ export const CategoryHeaderView: React.FC = () => {
               <span>SORT</span>
             </button>
 
-            {/* Dropdown Menu */}
             {isSortDropdownOpen && (
               <>
-                <div 
-                  className="fixed inset-0 z-30" 
-                  onClick={() => setIsSortDropdownOpen(false)} 
+                <div
+                  className="fixed inset-0 z-30"
+                  onClick={() => setIsSortDropdownOpen(false)}
                 />
                 <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-[#E0E0E0] shadow-xl rounded-md py-1.5 z-40">
                   <div className="px-3 py-1.5 text-[10px] text-gray-400 font-bold tracking-widest border-b border-gray-100 uppercase">
@@ -92,7 +87,6 @@ export const CategoryHeaderView: React.FC = () => {
             )}
           </div>
 
-          {/* FILTER Button */}
           <button
             onClick={() => setIsFilterOpen(true)}
             className="flex items-center gap-1.5 hover:text-black py-1 transition-colors relative"

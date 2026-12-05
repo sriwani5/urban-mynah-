@@ -4,12 +4,12 @@ import { useShopController } from '../../controllers/useShopController';
 import { CATEGORIES, CategoryType, BadgeType } from '../../models/productModel';
 
 export const FilterModalView: React.FC = () => {
-  const { 
-    isFilterOpen, 
-    setIsFilterOpen, 
-    filterOptions, 
-    setFilterOptions, 
-    resetFilters 
+  const {
+    isFilterOpen,
+    setIsFilterOpen,
+    filterOptions,
+    setFilterOptions,
+    resetFilters
   } = useShopController();
 
   if (!isFilterOpen) return null;
@@ -18,12 +18,11 @@ export const FilterModalView: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div 
+      <div
         className="w-full max-w-lg bg-white shadow-2xl rounded-xs overflow-hidden animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        
-        {/* Header */}
+
         <div className="p-4 sm:p-5 border-b border-[#E0E0E0] bg-[#EFEFEF] flex items-center justify-between">
           <span className="text-xs font-bold tracking-super text-black uppercase">
             FILTER CREATIONS
@@ -37,8 +36,7 @@ export const FilterModalView: React.FC = () => {
         </div>
 
         <div className="p-5 sm:p-6 space-y-6">
-          
-          {/* Category Filter */}
+
           <div className="space-y-2">
             <label className="text-xs font-bold uppercase tracking-widest text-black block">
               Category
@@ -70,7 +68,6 @@ export const FilterModalView: React.FC = () => {
             </div>
           </div>
 
-          {/* Price Range Slider */}
           <div className="space-y-2">
             <div className="flex justify-between items-center text-xs font-bold uppercase tracking-widest text-black">
               <span>Max Price</span>
@@ -91,7 +88,6 @@ export const FilterModalView: React.FC = () => {
             </div>
           </div>
 
-          {/* Badges / Highlights */}
           <div className="space-y-2">
             <label className="text-xs font-bold uppercase tracking-widest text-black block">
               Collection Tag
@@ -113,7 +109,6 @@ export const FilterModalView: React.FC = () => {
             </div>
           </div>
 
-          {/* In Stock Only Toggle */}
           <div className="pt-2">
             <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-gray-800 uppercase tracking-wider">
               <input
@@ -128,7 +123,6 @@ export const FilterModalView: React.FC = () => {
 
         </div>
 
-        {/* Action Buttons */}
         <div className="p-4 bg-[#F9F9F9] border-t border-[#EAEAEA] flex items-center justify-between gap-3">
           <button
             onClick={resetFilters}

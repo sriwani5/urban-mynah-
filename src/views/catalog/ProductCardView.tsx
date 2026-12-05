@@ -12,14 +12,13 @@ export const ProductCardView: React.FC<ProductCardProps> = ({ product }) => {
   const wishlisted = isWishlisted(product.id);
 
   return (
-    <div 
+    <div
       onClick={() => openProductDetail(product)}
       className="group flex flex-col bg-white border border-[#E0E0E0] rounded-xs overflow-hidden cursor-pointer shadow-xs hover:shadow-md transition-all duration-300"
     >
-      {/* Top Image Showcase - 4:3 Aspect Ratio matching Canva slide proportions */}
+
       <div className="relative w-full aspect-[4/3] bg-[#F9F9F9] overflow-hidden flex items-center justify-center">
-        
-        {/* Top-Left Tag Ribbon matching Canva Design */}
+
         {product.tag && (
           <div className="absolute top-2.5 left-2.5 z-10">
             <span className="font-handwriting text-sm font-bold text-[#E69500] bg-white/95 backdrop-blur-xs px-3 py-0.5 rounded-full shadow-xs tracking-wide">
@@ -28,7 +27,6 @@ export const ProductCardView: React.FC<ProductCardProps> = ({ product }) => {
           </div>
         )}
 
-        {/* Top-Right Wishlist Heart */}
         <button
           onClick={(e) => {
             e.stopPropagation();
@@ -37,14 +35,13 @@ export const ProductCardView: React.FC<ProductCardProps> = ({ product }) => {
           className="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center transition-all hover:scale-110 shadow-xs"
           title={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
         >
-          <Heart 
+          <Heart
             className={`w-4 h-4 transition-colors ${
               wishlisted ? 'fill-red-500 text-red-500' : 'text-black'
-            }`} 
+            }`}
           />
         </button>
 
-        {/* Product Photo - High clarity rendering with smooth hover zoom */}
         <img
           src={product.image}
           alt={product.name}
@@ -54,10 +51,8 @@ export const ProductCardView: React.FC<ProductCardProps> = ({ product }) => {
         />
       </div>
 
-      {/* Bottom Grey Info Container matching Canva Grey `#D9D9D9` */}
       <div className="p-4 bg-[#D9D9D9] flex flex-col justify-between flex-1 border-t border-[#CECECE]">
-        
-        {/* Title & Price Header */}
+
         <div className="flex items-start justify-between gap-2 mb-2">
           <div>
             <h3 className="text-xs sm:text-sm font-bold tracking-widest text-[#111111] uppercase leading-snug">
@@ -68,13 +63,12 @@ export const ProductCardView: React.FC<ProductCardProps> = ({ product }) => {
               <span>{product.rating}</span>
             </div>
           </div>
-          
+
           <div className="text-sm sm:text-base font-bold text-[#111111] whitespace-nowrap">
             ₹ {product.price}
           </div>
         </div>
 
-        {/* Brief Product Description */}
         <p className="text-[11px] sm:text-xs text-[#444444] leading-relaxed line-clamp-2">
           {product.description}
         </p>

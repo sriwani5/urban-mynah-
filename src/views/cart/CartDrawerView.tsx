@@ -3,13 +3,13 @@ import { X, Plus, Minus, Trash2, ShoppingBag, MessageCircle, ArrowRight, ShieldC
 import { useShopController } from '../../controllers/useShopController';
 
 export const CartDrawerView: React.FC = () => {
-  const { 
-    isCartOpen, 
-    setIsCartOpen, 
-    cart, 
-    removeFromCart, 
-    updateQuantity, 
-    cartTotal, 
+  const {
+    isCartOpen,
+    setIsCartOpen,
+    cart,
+    removeFromCart,
+    updateQuantity,
+    cartTotal,
     cartItemCount,
     clearCart,
     showToast
@@ -37,12 +37,11 @@ export const CartDrawerView: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-black/50 backdrop-blur-xs flex justify-end">
-      <div 
+      <div
         className="w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between animate-in slide-in-from-right duration-300"
         onClick={(e) => e.stopPropagation()}
       >
-        
-        {/* Drawer Header */}
+
         <div className="p-4 sm:p-5 border-b border-[#E0E0E0] bg-[#EFEFEF] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ShoppingBag className="w-4 h-4 text-black" />
@@ -60,7 +59,6 @@ export const CartDrawerView: React.FC = () => {
           </button>
         </div>
 
-        {/* Cart Item List */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
           {checkoutSuccess ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
@@ -89,13 +87,13 @@ export const CartDrawerView: React.FC = () => {
             </div>
           ) : (
             cart.filter(item => item && item.product).map((item) => (
-              <div 
+              <div
                 key={item.product.id}
                 className="flex items-start gap-3 p-3 bg-[#F9F9F9] border border-[#E5E5E5] rounded-xs"
               >
-                <img 
-                  src={item.product.image} 
-                  alt={item.product.name} 
+                <img
+                  src={item.product.image}
+                  alt={item.product.name}
                   className="w-16 h-16 object-cover rounded-xs border border-gray-200 flex-shrink-0"
                 />
 
@@ -107,7 +105,6 @@ export const CartDrawerView: React.FC = () => {
                     ₹ {item.product.price}
                   </div>
 
-                  {/* Quantity Adjustment Buttons */}
                   <div className="flex items-center gap-2 mt-2">
                     <button
                       onClick={() => updateQuantity(item.product.id, -1)}
@@ -139,10 +136,9 @@ export const CartDrawerView: React.FC = () => {
           )}
         </div>
 
-        {/* Drawer Footer with Checkout CTAs */}
         {cart.length > 0 && !checkoutSuccess && (
           <div className="p-4 sm:p-5 border-t border-[#E0E0E0] bg-[#FAF9F7] space-y-3">
-            
+
             <div className="flex items-center justify-between text-xs font-bold tracking-widest uppercase">
               <span className="text-gray-600">Subtotal</span>
               <span className="text-base text-black font-serif">₹ {cartTotal}</span>
@@ -152,7 +148,6 @@ export const CartDrawerView: React.FC = () => {
               Taxes calculated at checkout • Studio packaging included
             </p>
 
-            {/* Direct G-Pay / UPI Checkout Button */}
             <button
               onClick={handleOnlineCheckout}
               className="w-full py-3 px-4 rounded-xs bg-[#FDE7B8] hover:bg-[#FCD79B] text-black text-xs font-bold tracking-super uppercase transition-all shadow-2xs flex items-center justify-center gap-2"
@@ -161,7 +156,6 @@ export const CartDrawerView: React.FC = () => {
               <ArrowRight className="w-4 h-4" />
             </button>
 
-            {/* Direct WhatsApp Order CTA for Client Helpline */}
             <a
               href={`https://wa.me/917019061213?text=${whatsappMessage}`}
               target="_blank"

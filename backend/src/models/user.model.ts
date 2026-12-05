@@ -1,10 +1,8 @@
 import bcrypt from 'bcryptjs';
 import { PublicUser, Role, User } from '../types/auth.types';
 
-// In-memory user store for Stage 1 (can be replaced with MongoDB/PostgreSQL in Stage 2)
 const users: User[] = [];
 
-// Seed one default admin account for testing RBAC routes right away
 const seedDefaultAdmin = (): void => {
   const adminEmail = 'admin@urbanmynah.com';
   const exists = users.some((u) => u.email === adminEmail);

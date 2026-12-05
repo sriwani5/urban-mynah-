@@ -43,7 +43,6 @@ export const register = async (req: Request, res: Response): Promise<void> => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Public registration always assigns 'USER' role for security
     const newUser = createUser(name, email, hashedPassword, 'USER');
 
     res.status(201).json({

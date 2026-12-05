@@ -55,7 +55,6 @@ export const ProfileModalView: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  // Admin Console sub-tabs & product form state
   const [adminTab, setAdminTab] = useState<'users' | 'products'>('products');
   const [prodName, setProdName] = useState('');
   const [prodPrice, setProdPrice] = useState('');
@@ -65,7 +64,6 @@ export const ProfileModalView: React.FC = () => {
   const [prodTag, setProdTag] = useState<string>('Latest release');
   const [prodMsg, setProdMsg] = useState<string | null>(null);
 
-  // Automatically load users list when an ADMIN opens the profile modal
   useEffect(() => {
     if (isProfileOpen && user?.role === 'ADMIN') {
       loadAllUsers();
@@ -141,7 +139,7 @@ export const ProfileModalView: React.FC = () => {
         className="w-full max-w-xl bg-white shadow-2xl rounded-xs overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
+
         <div className="p-4 sm:p-5 border-b border-[#E0E0E0] bg-[#EFEFEF] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
             <User className="w-4 h-4 text-black" />
@@ -158,7 +156,7 @@ export const ProfileModalView: React.FC = () => {
         </div>
 
         <div className="p-5 sm:p-6 space-y-6 overflow-y-auto">
-          {/* Account / Authentication Section */}
+
           {!user ? (
             <div className="p-4 bg-[#F9F9F9] border border-[#E5E5E5] rounded-xs space-y-4">
               <div className="flex gap-4 border-b border-[#E5E5E5] pb-2.5">
@@ -268,7 +266,7 @@ export const ProfileModalView: React.FC = () => {
             </div>
           ) : (
             <div className="space-y-4">
-              {/* Signed-In User Card */}
+
               <div className="p-4 bg-[#F9F9F9] border border-[#E5E5E5] rounded-xs flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-12 h-12 rounded-full bg-[#FDE7B8] text-black font-bold flex items-center justify-center text-base shrink-0">
@@ -301,7 +299,6 @@ export const ProfileModalView: React.FC = () => {
                 </button>
               </div>
 
-              {/* Regular USER View: Quick Shopping Bag / Purchases */}
               {user.role === 'USER' && (
                 <div className="p-4 bg-[#FAF9F7] border border-[#E8E8E8] rounded-xs flex items-center justify-between gap-3">
                   <div>
@@ -328,7 +325,6 @@ export const ProfileModalView: React.FC = () => {
                 </div>
               )}
 
-              {/* MANAGER & ADMIN View: Studio Management Controls */}
               {(user.role === 'ADMIN' || user.role === 'MANAGER') && (
                 <div className="p-4 bg-[#FAF9F7] border border-[#E8E8E8] rounded-xs space-y-3">
                   <div className="flex items-center justify-between">
@@ -370,7 +366,7 @@ export const ProfileModalView: React.FC = () => {
 
                   {user.role === 'ADMIN' && (
                     <div className="space-y-3 pt-2 border-t border-[#E5E5E5]">
-                      {/* Admin Sub-tabs: Products vs Users */}
+
                       <div className="flex gap-3 border-b border-[#E5E5E5] pb-2">
                         <button
                           type="button"
@@ -486,7 +482,6 @@ export const ProfileModalView: React.FC = () => {
                             </button>
                           </form>
 
-                          {/* Existing Products List with Delete */}
                           <div className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
                             {allProducts.map((p) => (
                               <div
@@ -560,7 +555,6 @@ export const ProfileModalView: React.FC = () => {
             </div>
           )}
 
-          {/* Saved Wishlist Section */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-widest text-black flex items-center gap-1.5">
               <Heart className="w-4 h-4 text-red-500 fill-red-500" />
@@ -613,7 +607,6 @@ export const ProfileModalView: React.FC = () => {
             )}
           </div>
 
-          {/* Studio Direct Helpline */}
           <div className="p-4 bg-[#FAF8F5] border border-[#FDE7B8] rounded-xs space-y-2 text-xs">
             <h5 className="font-bold text-black uppercase tracking-wider">
               Need Assistance with an Order?

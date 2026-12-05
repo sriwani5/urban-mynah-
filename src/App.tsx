@@ -47,29 +47,23 @@ const MainContent: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      {/* 1. Header Utility Bar */}
+
       <HeaderView />
 
-      {/* 2. Brand Center & Category Navigation */}
       <BrandNavView />
 
-      {/* 3. Hero Feature: Show on Wall Hanging home view when not actively searching */}
       {activeCategory === 'WALL HANGING' && !searchQuery.trim() && (
         <HeroFeaturedView />
       )}
 
-      {/* 4. Category Header with SORT and FILTER */}
       <CategoryHeaderView />
 
-      {/* 5. Main Product Catalog Grid */}
       <main className="flex-1">
         <ProductGridView />
       </main>
 
-      {/* 6. Footer matching Canva Slide 9 */}
       <FooterView />
 
-      {/* Modals & Overlays */}
       <ProductDetailModalView />
       <AboutUsModalView />
       <CartDrawerView />
@@ -78,7 +72,6 @@ const MainContent: React.FC = () => {
       <ProfileModalView />
       <CustomisationModalView />
 
-      {/* Floating Helpers */}
       <WhatsAppFloatingButton />
       <ToastNotifier />
     </div>

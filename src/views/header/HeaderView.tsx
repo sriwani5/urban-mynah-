@@ -4,20 +4,19 @@ import { useShopController } from '../../controllers/useShopController';
 import { useAuthController } from '../../controllers/useAuthController';
 
 export const HeaderView: React.FC = () => {
-  const { 
-    setIsAboutOpen, 
-    setIsSearchOpen, 
-    setIsCartOpen, 
-    setIsProfileOpen, 
-    cartItemCount 
+  const {
+    setIsAboutOpen,
+    setIsSearchOpen,
+    setIsCartOpen,
+    setIsProfileOpen,
+    cartItemCount
   } = useShopController();
   const { user } = useAuthController();
 
   return (
     <div className="w-full bg-[#E5E5E5] text-[#1C1C1A] text-xs font-medium py-3 px-4 sm:px-8 border-b border-[#D4D4D4]">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        
-        {/* Left: About Us */}
+
         <button
           onClick={() => setIsAboutOpen(true)}
           className="tracking-widest uppercase hover:text-black font-semibold hover:underline transition-colors flex items-center gap-1"
@@ -25,10 +24,8 @@ export const HeaderView: React.FC = () => {
           ABOUT US
         </button>
 
-        {/* Right Actions: Search, Cart, Profile */}
         <div className="flex items-center gap-5 sm:gap-7">
-          
-          {/* Search Button */}
+
           <button
             onClick={() => setIsSearchOpen(true)}
             className="flex items-center gap-1.5 tracking-widest uppercase hover:text-black transition-colors group"
@@ -38,7 +35,6 @@ export const HeaderView: React.FC = () => {
             <span className="hidden sm:inline">SEARCH</span>
           </button>
 
-          {/* Cart Button */}
           <button
             onClick={() => setIsCartOpen(true)}
             className="flex items-center gap-1.5 tracking-widest uppercase hover:text-black transition-colors relative group"
@@ -53,7 +49,6 @@ export const HeaderView: React.FC = () => {
             )}
           </button>
 
-          {/* Profile Button */}
           <button
             onClick={() => setIsProfileOpen(true)}
             className="flex items-center gap-1.5 tracking-widest uppercase hover:text-black transition-colors group"

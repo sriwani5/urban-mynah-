@@ -11,18 +11,15 @@ export const CustomisationModalView: React.FC = () => {
     showToast
   } = useShopController();
 
-  // State for Wall Hanging & General Customisation
   const [customSize, setCustomSize] = useState('Standard Size (As Designed)');
   const [selectedStone, setSelectedStone] = useState('Amethyst Violet');
   const [customText, setCustomText] = useState('');
 
-  // State for Bangles (Accessories) Customisation
   const [bangleColour, setBangleColour] = useState('Emerald Green');
   const [customBangleColour, setCustomBangleColour] = useState('');
   const [sideBanglesCount, setSideBanglesCount] = useState('Standard Set');
   const [handOption, setHandOption] = useState<'1 Hand' | '2 Hands'>('2 Hands');
 
-  // State for Bookmarks & Canvas Paintings Customisation
   const [favoriteCharacter, setFavoriteCharacter] = useState('');
   const [aestheticStyle, setAestheticStyle] = useState<'Dark Aesthetic' | 'Light Aesthetic'>('Dark Aesthetic');
   const [showMoreExamples, setShowMoreExamples] = useState(false);
@@ -30,14 +27,12 @@ export const CustomisationModalView: React.FC = () => {
 
   if (!isCustomisationOpen) return null;
 
-  // Determine which category we are customising
   const currentCategory = customisationProduct ? customisationProduct.category : activeCategory;
   const targetName = customisationProduct ? customisationProduct.name : `Custom ${currentCategory}`;
 
   const isBangles = currentCategory === 'ACCESORIES';
   const isCharacterArt = currentCategory === 'BOOKMARKS' || currentCategory === 'CANVAS PAINTING';
 
-  // Two example images for Dark vs Light aesthetic
   const darkExampleImg =
     currentCategory === 'BOOKMARKS'
       ? '/assets/products/bookmark_gojo_quote_horizontal.jpg'
@@ -48,7 +43,6 @@ export const CustomisationModalView: React.FC = () => {
       ? '/assets/products/bookmark_gojo_anime.jpg'
       : '/assets/products/canvas_bonds.jpg';
 
-  // Build WhatsApp message based on selected category options
   const handleSendWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -92,7 +86,7 @@ export const CustomisationModalView: React.FC = () => {
         className="w-full max-w-lg bg-white shadow-2xl rounded-xs overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Header */}
+
         <div className="p-4 sm:p-5 border-b border-[#E0E0E0] bg-[#EFEFEF] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-500" />
@@ -114,10 +108,9 @@ export const CustomisationModalView: React.FC = () => {
             Personalize <strong>{targetName}</strong> ({currentCategory}) with your custom preferences:
           </div>
 
-          {/* ================= 1. BANGLES (ACCESORIES) OPTIONS ================= */}
           {isBangles && (
             <>
-              {/* Colour of bangles */}
+
               <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-widest text-black block">
                   1. Colour of Bangles
@@ -158,7 +151,6 @@ export const CustomisationModalView: React.FC = () => {
                 )}
               </div>
 
-              {/* Increase amount of side bangles */}
               <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-widest text-black block">
                   2. Amount of Side Bangles
@@ -187,7 +179,6 @@ export const CustomisationModalView: React.FC = () => {
                 </div>
               </div>
 
-              {/* 1 hand or 2 hand */}
               <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-widest text-black block">
                   3. Select 1 Hand or 2 Hands
@@ -212,10 +203,9 @@ export const CustomisationModalView: React.FC = () => {
             </>
           )}
 
-          {/* ================= 2. BOOKMARKS & CANVAS PAINTING OPTIONS ================= */}
           {isCharacterArt && (
             <>
-              {/* Favorite Character */}
+
               <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-widest text-black block">
                   1. Favorite Character
@@ -245,7 +235,6 @@ export const CustomisationModalView: React.FC = () => {
                 </div>
               </div>
 
-              {/* Dark aesthetic or light aesthetic + See More 2 examples */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold uppercase tracking-widest text-black">
@@ -279,7 +268,6 @@ export const CustomisationModalView: React.FC = () => {
                   ))}
                 </div>
 
-                {/* Expandable 2 Picture Examples */}
                 {showMoreExamples && (
                   <div className="p-3 bg-[#F9F9F9] border border-[#E0E0E0] rounded-xs space-y-2">
                     <div className="grid grid-cols-2 gap-3">
@@ -322,7 +310,6 @@ export const CustomisationModalView: React.FC = () => {
                 )}
               </div>
 
-              {/* Pack of 3 or Pack of 6 */}
               <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-widest text-black block">
                   3. Select Pack Size
@@ -347,10 +334,9 @@ export const CustomisationModalView: React.FC = () => {
             </>
           )}
 
-          {/* ================= 3. WALL HANGING & MISCELLANEOUS OPTIONS ================= */}
           {!isBangles && !isCharacterArt && (
             <>
-              {/* Size Choice */}
+
               <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-widest text-black block">
                   Dimensions / Scale
@@ -367,7 +353,6 @@ export const CustomisationModalView: React.FC = () => {
                 </select>
               </div>
 
-              {/* Crystal Choice */}
               <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-widest text-black block">
                   Natural Crystal / Stone Accent
@@ -393,7 +378,6 @@ export const CustomisationModalView: React.FC = () => {
             </>
           )}
 
-          {/* Optional Extra Note */}
           <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-widest text-black block">
               Additional Note / Special Request
@@ -413,14 +397,12 @@ export const CustomisationModalView: React.FC = () => {
             />
           </div>
 
-          {/* Studio Policy Badge */}
           <div className="p-3 bg-[#FAF8F5] border border-[#EBE6DB] rounded-xs text-[11px] text-gray-600 space-y-1">
             <p className="font-bold text-black uppercase tracking-wider">Studio Crafting Policy:</p>
             <p>• 50% advance deposit to begin hand-weaving & crafting.</p>
             <p>• Video & photo approval sent to you on WhatsApp before dispatch.</p>
           </div>
 
-          {/* Submit CTA */}
           <div className="pt-1">
             <button
               type="submit"

@@ -57,7 +57,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setRbacStatus(null);
   };
 
-  // Restore session on page refresh if token exists
   useEffect(() => {
     if (!token) return;
 
@@ -74,7 +73,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           setUser(null);
         }
       } catch {
-        // Backend might not be running yet; keep UI usable
+
       }
     };
 
@@ -134,7 +133,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       try {
         await logoutUser(token);
       } catch {
-        // Clear local session even if backend is unreachable
+
       }
     }
     localStorage.removeItem(TOKEN_STORAGE_KEY);

@@ -3,14 +3,14 @@ import { X, ChevronLeft, ChevronRight, Heart, Search, ShoppingCart, User, Messag
 import { useShopController } from '../../controllers/useShopController';
 
 export const ProductDetailModalView: React.FC = () => {
-  const { 
-    selectedProduct, 
-    closeProductDetail, 
-    detailImageIndex, 
-    nextDetailImage, 
-    prevDetailImage, 
-    addToCart, 
-    toggleWishlist, 
+  const {
+    selectedProduct,
+    closeProductDetail,
+    detailImageIndex,
+    nextDetailImage,
+    prevDetailImage,
+    addToCart,
+    toggleWishlist,
     isWishlisted,
     setIsSearchOpen,
     setIsCartOpen,
@@ -34,17 +34,16 @@ export const ProductDetailModalView: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
-      <div 
+      <div
         className="relative w-full max-w-5xl bg-white shadow-2xl rounded-xs overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        
-        {/* Top Header Strip matching Canva Slide 8 */}
+
         <div className="w-full bg-[#EFEFEF] py-3 px-4 sm:px-8 border-b border-[#E0E0E0] flex items-center justify-between text-xs font-semibold tracking-widest text-[#1C1C1A]">
           <span className="uppercase">{selectedProduct.category}</span>
-          
+
           <div className="flex items-center gap-5 sm:gap-7">
-            <button 
+            <button
               onClick={() => setIsSearchOpen(true)}
               className="flex items-center gap-1 hover:text-black"
             >
@@ -52,7 +51,7 @@ export const ProductDetailModalView: React.FC = () => {
               <span className="hidden sm:inline">SEARCH</span>
             </button>
 
-            <button 
+            <button
               onClick={() => setIsCartOpen(true)}
               className="flex items-center gap-1 hover:text-black relative"
             >
@@ -65,7 +64,7 @@ export const ProductDetailModalView: React.FC = () => {
               )}
             </button>
 
-            <button 
+            <button
               onClick={() => setIsProfileOpen(true)}
               className="flex items-center gap-1 hover:text-black"
             >
@@ -73,7 +72,7 @@ export const ProductDetailModalView: React.FC = () => {
               <span className="hidden sm:inline">PROFILE</span>
             </button>
 
-            <button 
+            <button
               onClick={closeProductDetail}
               className="p-1 rounded-full hover:bg-gray-300 text-black transition-colors"
               title="Close modal"
@@ -83,14 +82,11 @@ export const ProductDetailModalView: React.FC = () => {
           </div>
         </div>
 
-        {/* Main Content: Two Columns */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 p-4 sm:p-8">
-          
-          {/* Left Column: Image with Carousel Arrows `<` and `>` */}
+
           <div className="md:col-span-6 flex flex-col items-center">
             <div className="relative w-full aspect-[4/5] bg-[#F9F9F9] rounded-xs overflow-hidden border border-[#E5E5E5] flex items-center justify-center">
-              
-              {/* Left Carousel Arrow */}
+
               {selectedProduct.gallery.length > 1 && (
                 <button
                   onClick={prevDetailImage}
@@ -101,15 +97,13 @@ export const ProductDetailModalView: React.FC = () => {
                 </button>
               )}
 
-              {/* Main Photo - Full uncropped display with crisp rendering */}
-              <img 
-                src={currentImage} 
-                alt={selectedProduct.name} 
+              <img
+                src={currentImage}
+                alt={selectedProduct.name}
                 className="w-full h-full object-contain p-2 transition-all duration-300 will-change-transform"
                 decoding="async"
               />
 
-              {/* Right Carousel Arrow */}
               {selectedProduct.gallery.length > 1 && (
                 <button
                   onClick={nextDetailImage}
@@ -121,12 +115,11 @@ export const ProductDetailModalView: React.FC = () => {
               )}
             </div>
 
-            {/* Thumbnail dots */}
             {selectedProduct.gallery.length > 1 && (
               <div className="flex items-center gap-2 mt-3">
                 {selectedProduct.gallery.map((_, idx) => (
-                  <span 
-                    key={idx} 
+                  <span
+                    key={idx}
                     className={`w-2 h-2 rounded-full transition-all ${
                       idx === detailImageIndex ? 'bg-black w-4' : 'bg-gray-300'
                     }`}
@@ -136,12 +129,10 @@ export const ProductDetailModalView: React.FC = () => {
             )}
           </div>
 
-          {/* Right Column: Information & Actions matching Canva Slide 8 */}
           <div className="md:col-span-6 flex flex-col justify-between space-y-6">
-            
+
             <div className="space-y-4">
-              
-              {/* Title & Wishlist */}
+
               <div className="bg-[#EBEBEB] p-4 sm:p-5 rounded-xs flex items-start justify-between gap-4">
                 <div>
                   <h1 className="text-base sm:text-lg font-bold tracking-super text-[#111111] uppercase">
@@ -152,8 +143,7 @@ export const ProductDetailModalView: React.FC = () => {
                       {selectedProduct.subtitle}
                     </p>
                   )}
-                  
-                  {/* Reviews Pill Button */}
+
                   <div className="mt-3 relative">
                     <button
                       onClick={() => setShowReviewsDropdown(!showReviewsDropdown)}
@@ -181,25 +171,21 @@ export const ProductDetailModalView: React.FC = () => {
                 </button>
               </div>
 
-              {/* Dimensions */}
               <div className="text-xs font-bold tracking-widest text-[#222222] uppercase">
                 DIMENSIONS - {selectedProduct.dimensions}
               </div>
 
-              {/* Materials */}
               <div className="text-xs text-[#444444] leading-relaxed">
                 <strong className="text-black uppercase tracking-wider">Materials — </strong>
                 {selectedProduct.materials}
               </div>
 
-              {/* Price */}
               <div className="pt-2 text-2xl sm:text-3xl font-serif font-bold text-[#111111]">
                 ₹ {selectedProduct.price}
               </div>
 
             </div>
 
-            {/* Action Buttons matching Canva Slide 8 */}
             <div className="space-y-3 pt-4 border-t border-[#EEEEEE]">
               <div className="grid grid-cols-2 gap-3">
                 <button
@@ -217,7 +203,6 @@ export const ProductDetailModalView: React.FC = () => {
                 </button>
               </div>
 
-              {/* Customisation Button */}
               <button
                 onClick={() => openCustomisation(selectedProduct)}
                 className="w-full py-3 px-4 rounded-xs bg-[#FDE7B8] hover:bg-[#FCD79B] text-black text-xs font-bold tracking-super uppercase transition-colors shadow-2xs"
