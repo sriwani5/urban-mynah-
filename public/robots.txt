@@ -1,0 +1,8 @@
+# Urban Mynah - Robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /private/
+
+# Sitemap Location
+Sitemap: https://urbanmynah.com/sitemap.xml

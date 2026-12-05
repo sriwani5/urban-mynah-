@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Build outputs
+dist/
+backend/dist/
+dist.zip
+
+# Environment variables
+.env
+backend/.env
+
+# Local scratch & helper scripts
+scratch_test.html
+*.py
+PROJECT_DOCUMENTATION_EPSILON_NFA_TO_DFA.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db

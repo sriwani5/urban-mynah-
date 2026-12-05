@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://urbanmynah.com/</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://urbanmynah.com/urban-mynah-monogram.png</image:loc>
+      <image:title>Urban Mynah Handcrafted Wall Decor</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://urbanmynah.com/#catalog</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://urbanmynah.com/products/storybook-vine-wreath.jpg</image:loc>
+      <image:title>The Manuscript Storybook Wreath</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://urbanmynah.com/products/forest-leaf-dreamcatcher.jpg</image:loc>
+      <image:title>Forest Echoes Sacred Double-Mandala</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://urbanmynah.com/products/lavender-arch-window.jpg</image:loc>
+      <image:title>The Sanctuary Window of Whispers</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://urbanmynah.com/#story</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://urbanmynah.com/#faq</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
