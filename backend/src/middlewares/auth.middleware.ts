@@ -4,11 +4,11 @@ import { env } from '../config/env';
 import { isSessionActive } from '../models/session.model';
 import { AuthRequest, JwtPayload } from '../types/auth.types';
 
-export const verifyToken = (
+export const verifyToken = async (
   req: AuthRequest,
   res: Response,
   next: NextFunction
-): void => {
+): Promise<void> => {
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -24,7 +24,11 @@ export const verifyToken = (
   try {
     const decoded = jwt.verify(token, env.jwtSecret) as JwtPayload;
 
-    if (!decoded.sessionId || !isSessionActive(decoded.sessionId)) {
+    const active = decoded.sessionId
+      ? await isSessionActive(decoded.sessionId)
+      : false;
+
+    if (!active) {
       res.status(401).json({
         success: false,
         message: 'Session expired or logged out. Please sign in again.',
@@ -34,7 +38,7 @@ export const verifyToken = (
 
     req.user = decoded;
     next();
-  } catch (error) {
+  } catch {
     res.status(401).json({
       success: false,
       message: 'Invalid or expired token.',

@@ -32,7 +32,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    const existingUser = findUserByEmail(email);
+    const existingUser = await findUserByEmail(email);
     if (existingUser) {
       res.status(409).json({
         success: false,
@@ -42,15 +42,14 @@ export const register = async (req: Request, res: Response): Promise<void> => {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-
-    const newUser = createUser(name, email, hashedPassword, 'USER');
+    const newUser = await createUser(name, email, hashedPassword, 'USER');
 
     res.status(201).json({
       success: true,
       message: 'User registered successfully.',
       data: toPublicUser(newUser),
     });
-  } catch (error) {
+  } catch {
     res.status(500).json({
       success: false,
       message: 'Internal server error during registration.',
@@ -70,7 +69,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    const user = findUserByEmail(email);
+    const user = await findUserByEmail(email);
     if (!user) {
       res.status(401).json({
         success: false,
@@ -89,10 +88,10 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     }
 
     const sessionId = crypto.randomUUID();
-    createSession(sessionId, user.id);
+    await createSession(sessionId, String(user._id));
 
     const payload: JwtPayload = {
-      id: user.id,
+      id: String(user._id),
       email: user.email,
       role: user.role,
       sessionId,
@@ -110,7 +109,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       token,
       data: toPublicUser(user),
     });
-  } catch (error) {
+  } catch {
     res.status(500).json({
       success: false,
       message: 'Internal server error during login.',
@@ -118,37 +117,57 @@ export const login = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
-export const getProfile = (req: AuthRequest, res: Response): void => {
-  if (!req.user) {
-    res.status(401).json({
-      success: false,
-      message: 'Unauthorized.',
-    });
-    return;
-  }
+export const getProfile = async (
+  req: AuthRequest,
+  res: Response
+): Promise<void> => {
+  try {
+    if (!req.user) {
+      res.status(401).json({
+        success: false,
+        message: 'Unauthorized.',
+      });
+      return;
+    }
 
-  const user = findUserById(req.user.id);
-  if (!user) {
-    res.status(404).json({
-      success: false,
-      message: 'User not found.',
-    });
-    return;
-  }
+    const user = await findUserById(req.user.id);
+    if (!user) {
+      res.status(404).json({
+        success: false,
+        message: 'User not found.',
+      });
+      return;
+    }
 
-  res.status(200).json({
-    success: true,
-    data: toPublicUser(user),
-  });
+    res.status(200).json({
+      success: true,
+      data: toPublicUser(user),
+    });
+  } catch {
+    res.status(500).json({
+      success: false,
+      message: 'Internal server error.',
+    });
+  }
 };
 
-export const logout = (req: AuthRequest, res: Response): void => {
-  if (req.user?.sessionId) {
-    removeSession(req.user.sessionId);
-  }
+export const logout = async (
+  req: AuthRequest,
+  res: Response
+): Promise<void> => {
+  try {
+    if (req.user?.sessionId) {
+      await removeSession(req.user.sessionId);
+    }
 
-  res.status(200).json({
-    success: true,
-    message: 'Logged out successfully.',
-  });
+    res.status(200).json({
+      success: true,
+      message: 'Logged out successfully.',
+    });
+  } catch {
+    res.status(500).json({
+      success: false,
+      message: 'Internal server error during logout.',
+    });
+  }
 };

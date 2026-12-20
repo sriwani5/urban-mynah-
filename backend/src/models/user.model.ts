@@ -1,30 +1,40 @@
+import mongoose, { Document, Schema } from 'mongoose';
 import bcrypt from 'bcryptjs';
-import { PublicUser, Role, User } from '../types/auth.types';
+import { PublicUser, Role } from '../types/auth.types';
 
-const users: User[] = [];
+export interface UserDocument extends Document {
+  name: string;
+  email: string;
+  password: string;
+  role: Role;
+  createdAt: Date;
+}
 
-const seedDefaultAdmin = (): void => {
-  const adminEmail = 'admin@urbanmynah.com';
-  const exists = users.some((u) => u.email === adminEmail);
+const userSchema = new Schema<UserDocument>(
+  {
+    name: { type: String, required: true, trim: true },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
+    password: { type: String, required: true },
+    role: {
+      type: String,
+      enum: ['ADMIN', 'MANAGER', 'USER'],
+      default: 'USER',
+    },
+  },
+  { timestamps: true }
+);
 
-  if (!exists) {
-    const hashedPassword = bcrypt.hashSync('Admin@123', 10);
-    users.push({
-      id: '1',
-      name: 'Super Admin',
-      email: adminEmail,
-      password: hashedPassword,
-      role: 'ADMIN',
-      createdAt: new Date(),
-    });
-  }
-};
+export const UserModel = mongoose.model<UserDocument>('User', userSchema);
 
-seedDefaultAdmin();
-
-export const toPublicUser = (user: User): PublicUser => {
+export const toPublicUser = (user: UserDocument): PublicUser => {
   return {
-    id: user.id,
+    id: String(user._id),
     name: user.name,
     email: user.email,
     role: user.role,
@@ -32,43 +42,60 @@ export const toPublicUser = (user: User): PublicUser => {
   };
 };
 
-export const findUserByEmail = (email: string): User | undefined => {
-  return users.find((u) => u.email.toLowerCase() === email.toLowerCase());
+export const seedDefaultAdmin = async (): Promise<void> => {
+  const adminEmail = 'admin@urbanmynah.com';
+  const existing = await UserModel.findOne({ email: adminEmail });
+  if (!existing) {
+    const hashedPassword = await bcrypt.hash('Admin@123', 10);
+    await UserModel.create({
+      name: 'Super Admin',
+      email: adminEmail,
+      password: hashedPassword,
+      role: 'ADMIN',
+    });
+  }
 };
 
-export const findUserById = (id: string): User | undefined => {
-  return users.find((u) => u.id === id);
+export const findUserByEmail = async (
+  email: string
+): Promise<UserDocument | null> => {
+  return UserModel.findOne({ email: email.toLowerCase().trim() });
 };
 
-export const createUser = (
+export const findUserById = async (
+  id: string
+): Promise<UserDocument | null> => {
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return null;
+  }
+  return UserModel.findById(id);
+};
+
+export const createUser = async (
   name: string,
   email: string,
   hashedPassword: string,
   role: Role = 'USER'
-): User => {
-  const newUser: User = {
-    id: String(users.length + 1),
-    name,
-    email: email.toLowerCase(),
+): Promise<UserDocument> => {
+  return UserModel.create({
+    name: name.trim(),
+    email: email.toLowerCase().trim(),
     password: hashedPassword,
     role,
-    createdAt: new Date(),
-  };
-
-  users.push(newUser);
-  return newUser;
+  });
 };
 
-export const getAllUsers = (): PublicUser[] => {
+export const getAllUsers = async (): Promise<PublicUser[]> => {
+  const users = await UserModel.find().sort({ createdAt: -1 });
   return users.map(toPublicUser);
 };
 
-export const updateUserRole = (id: string, role: Role): User | undefined => {
-  const user = findUserById(id);
-  if (!user) {
-    return undefined;
+export const updateUserRole = async (
+  id: string,
+  role: Role
+): Promise<UserDocument | null> => {
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return null;
   }
-
-  user.role = role;
-  return user;
+  return UserModel.findByIdAndUpdate(id, { role }, { new: true });
 };

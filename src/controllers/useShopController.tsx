@@ -12,6 +12,7 @@ import {
   deleteProductApi,
   fetchCatalogChanges,
   publishProductApi,
+  updateProductApi,
 } from '../models/productApiModel';
 
 interface ShopContextType {
@@ -65,6 +66,7 @@ interface ShopContextType {
   filteredProducts: Product[];
   allProducts: Product[];
   publishNewProduct: (token: string, input: NewProductInput) => Promise<{ success: boolean; message?: string }>;
+  editCatalogProduct: (token: string, productId: string, updates: Partial<NewProductInput>) => Promise<{ success: boolean; message?: string }>;
   removeCatalogProduct: (token: string, productId: string) => Promise<{ success: boolean; message?: string }>;
 
   toastMessage: string | null;
@@ -111,6 +113,21 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     if (result.success && result.data) {
       setCustomProducts((prev) => [result.data!, ...prev]);
       showToast(`Published "${result.data.name}" to website!`);
+    }
+    return { success: result.success, message: result.message };
+  };
+
+  const editCatalogProduct = async (
+    token: string,
+    productId: string,
+    updates: Partial<NewProductInput>
+  ) => {
+    const result = await updateProductApi(token, productId, updates);
+    if (result.success && result.data) {
+      setCustomProducts((prev) =>
+        prev.map((p) => (p.id === productId ? result.data! : p))
+      );
+      showToast(`Updated "${result.data.name}"!`);
     }
     return { success: result.success, message: result.message };
   };
@@ -393,6 +410,7 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         filteredProducts,
         allProducts,
         publishNewProduct,
+        editCatalogProduct,
         removeCatalogProduct,
         toastMessage,
         showToast

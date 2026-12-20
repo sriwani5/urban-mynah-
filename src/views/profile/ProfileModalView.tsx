@@ -13,6 +13,7 @@ import {
   PlusCircle,
   Trash2,
   Package,
+  Pencil,
 } from 'lucide-react';
 import { useShopController } from '../../controllers/useShopController';
 import { useAuthController } from '../../controllers/useAuthController';
@@ -30,6 +31,7 @@ export const ProfileModalView: React.FC = () => {
     openProductDetail,
     toggleWishlist,
     publishNewProduct,
+    editCatalogProduct,
     removeCatalogProduct,
   } = useShopController();
 
@@ -63,6 +65,7 @@ export const ProfileModalView: React.FC = () => {
   const [prodImage, setProdImage] = useState('');
   const [prodTag, setProdTag] = useState<string>('Latest release');
   const [prodMsg, setProdMsg] = useState<string | null>(null);
+  const [editingProdId, setEditingProdId] = useState<string | null>(null);
 
   useEffect(() => {
     if (isProfileOpen && user?.role === 'ADMIN') {
@@ -102,24 +105,53 @@ export const ProfileModalView: React.FC = () => {
     e.preventDefault();
     if (!token) return;
     setProdMsg(null);
-    const result = await publishNewProduct(token, {
+
+    const payload = {
       name: prodName,
       price: Number(prodPrice),
       category: prodCategory,
       description: prodDesc,
       image: prodImage,
       tag: prodTag === 'NONE' ? null : (prodTag as BadgeType),
-    });
+    };
+
+    const result = editingProdId
+      ? await editCatalogProduct(token, editingProdId, payload)
+      : await publishNewProduct(token, payload);
 
     if (result.success) {
-      setProdMsg(result.message || 'Product published!');
+      setProdMsg(
+        result.message ||
+          (editingProdId ? 'Product updated!' : 'Product published!')
+      );
+      setEditingProdId(null);
       setProdName('');
       setProdPrice('');
       setProdDesc('');
       setProdImage('');
     } else {
-      setProdMsg(result.message || 'Failed to publish product.');
+      setProdMsg(result.message || 'Action failed.');
     }
+  };
+
+  const startEditProduct = (p: (typeof allProducts)[number]) => {
+    setEditingProdId(p.id);
+    setProdName(p.name);
+    setProdPrice(String(p.price));
+    setProdCategory(p.category);
+    setProdDesc(p.description);
+    setProdImage(p.image);
+    setProdTag(p.tag || 'NONE');
+    setProdMsg(null);
+  };
+
+  const cancelEditProduct = () => {
+    setEditingProdId(null);
+    setProdName('');
+    setProdPrice('');
+    setProdDesc('');
+    setProdImage('');
+    setProdTag('Latest release');
   };
 
   const handleDeleteProduct = async (productId: string) => {
@@ -400,10 +432,25 @@ export const ProfileModalView: React.FC = () => {
                             onSubmit={handlePublishProduct}
                             className="p-3 bg-white border border-[#E5E5E5] rounded-xs space-y-2.5"
                           >
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-black flex items-center gap-1">
-                              <PlusCircle className="w-3.5 h-3.5" />
-                              <span>Publish New Product</span>
-                            </p>
+                            <div className="flex items-center justify-between">
+                              <p className="text-[10px] font-bold uppercase tracking-widest text-black flex items-center gap-1">
+                                <PlusCircle className="w-3.5 h-3.5" />
+                                <span>
+                                  {editingProdId
+                                    ? 'Edit Published Product'
+                                    : 'Publish New Product'}
+                                </span>
+                              </p>
+                              {editingProdId && (
+                                <button
+                                  type="button"
+                                  onClick={cancelEditProduct}
+                                  className="text-[10px] font-bold uppercase text-gray-500 hover:text-black underline"
+                                >
+                                  Cancel Edit
+                                </button>
+                              )}
+                            </div>
 
                             {prodMsg && (
                               <div className="p-2 bg-[#FAF8F5] border border-[#FDE7B8] text-[11px] text-[#1C1C1A] rounded-xs">
@@ -478,7 +525,9 @@ export const ProfileModalView: React.FC = () => {
                               type="submit"
                               className="w-full py-2 bg-[#1C1C1A] hover:bg-black text-white text-[11px] font-bold uppercase tracking-widest rounded-xs"
                             >
-                              Publish to Website
+                              {editingProdId
+                                ? 'Save Product Changes'
+                                : 'Publish to Website'}
                             </button>
                           </form>
 
@@ -503,15 +552,28 @@ export const ProfileModalView: React.FC = () => {
                                     </span>
                                   </div>
                                 </div>
-                                <button
-                                  type="button"
-                                  onClick={() => handleDeleteProduct(p.id)}
-                                  className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-red-600 hover:bg-red-50 border border-red-200 rounded-xs flex items-center gap-1 shrink-0"
-                                  title="Delete product"
-                                >
-                                  <Trash2 className="w-3 h-3" />
-                                  <span>Delete</span>
-                                </button>
+                                <div className="flex items-center gap-1.5 shrink-0">
+                                  {p.id.length === 24 && (
+                                    <button
+                                      type="button"
+                                      onClick={() => startEditProduct(p)}
+                                      className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-black hover:bg-gray-100 border border-[#DCDCDC] rounded-xs flex items-center gap-1"
+                                      title="Edit product"
+                                    >
+                                      <Pencil className="w-3 h-3" />
+                                      <span>Edit</span>
+                                    </button>
+                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteProduct(p.id)}
+                                    className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-red-600 hover:bg-red-50 border border-red-200 rounded-xs flex items-center gap-1"
+                                    title="Delete product"
+                                  >
+                                    <Trash2 className="w-3 h-3" />
+                                    <span>Delete</span>
+                                  </button>
+                                </div>
                               </div>
                             ))}
                           </div>

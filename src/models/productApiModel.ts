@@ -46,6 +46,22 @@ export async function publishProductApi(
   return res.json();
 }
 
+export async function updateProductApi(
+  token: string,
+  id: string,
+  updates: Partial<NewProductInput>
+): Promise<{ success: boolean; message?: string; data?: Product }> {
+  const res = await fetch(`${API_BASE_URL}/products/${id}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(updates),
+  });
+  return res.json();
+}
+
 export async function deleteProductApi(
   token: string,
   id: string
