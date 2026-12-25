@@ -207,7 +207,7 @@ export const ProductDetailModalView: React.FC = () => {
                 onClick={() => openCustomisation(selectedProduct)}
                 className="w-full py-3 px-4 rounded-xs bg-[#FDE7B8] hover:bg-[#FCD79B] text-black text-xs font-bold tracking-super uppercase transition-colors shadow-2xs"
               >
-                COSTUMISATION
+                CUSTOMISATION
               </button>
             </div>
 

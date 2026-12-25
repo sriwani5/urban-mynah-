@@ -16,10 +16,19 @@ export const SearchModalView: React.FC = () => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (isSearchOpen) {
-      setTimeout(() => inputRef.current?.focus(), 100);
-    }
-  }, [isSearchOpen]);
+    if (!isSearchOpen) return;
+
+    setTimeout(() => inputRef.current?.focus(), 100);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsSearchOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isSearchOpen, setIsSearchOpen]);
 
   if (!isSearchOpen) return null;
 
@@ -50,6 +59,7 @@ export const SearchModalView: React.FC = () => {
           )}
           <button
             onClick={() => setIsSearchOpen(false)}
+            aria-label="Close Search"
             className="p-1 rounded-full hover:bg-gray-300 text-black ml-2"
           >
             <X className="w-5 h-5" />
