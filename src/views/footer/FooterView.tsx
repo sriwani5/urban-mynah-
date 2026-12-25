@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
 import { Instagram, Mail, Phone, Check } from 'lucide-react';
 import { useShopController } from '../../controllers/useShopController';
+import { subscribeNewsletterApi } from '../../services/api';
 
 export const FooterView: React.FC = () => {
   const { showToast } = useShopController();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !email.includes('@')) {
       showToast('Please enter a valid email address.');
       return;
     }
+    await subscribeNewsletterApi(email);
     setSubscribed(true);
     showToast('Subscribed to Urban Mynah Studio drops!');
     setTimeout(() => {

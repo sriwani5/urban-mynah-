@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Plus, Minus, Trash2, ShoppingBag, MessageCircle, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useShopController } from '../../controllers/useShopController';
+import { createOrderApi } from '../../services/api';
 
 export const CartDrawerView: React.FC = () => {
   const {
@@ -19,8 +20,17 @@ export const CartDrawerView: React.FC = () => {
 
   if (!isCartOpen) return null;
 
-  const handleOnlineCheckout = () => {
+  const handleOnlineCheckout = async () => {
     setCheckoutSuccess(true);
+    const orderItems = cart
+      .filter(item => item && item.product)
+      .map(item => ({
+        productId: item.product.id,
+        name: item.product.name,
+        price: item.product.price,
+        quantity: item.quantity
+      }));
+    await createOrderApi(orderItems, 'UPI');
     setTimeout(() => {
       clearCart();
       setCheckoutSuccess(false);

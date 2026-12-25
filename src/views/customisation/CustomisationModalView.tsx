@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Sparkles, MessageCircle, Check, Eye } from 'lucide-react';
 import { useShopController } from '../../controllers/useShopController';
+import { createCustomisationApi } from '../../services/api';
 
 export const CustomisationModalView: React.FC = () => {
   const {
@@ -43,31 +44,53 @@ export const CustomisationModalView: React.FC = () => {
       ? '/assets/products/bookmark_gojo_anime.jpg'
       : '/assets/products/canvas_bonds.jpg';
 
-  const handleSendWhatsApp = (e: React.FormEvent) => {
+  const handleSendWhatsApp = async (e: React.FormEvent) => {
     e.preventDefault();
 
     let detailsText = '';
+    let detailsPayload: Record<string, string> = {};
 
     if (isBangles) {
       const finalColour =
         bangleColour === 'Custom Colour' ? customBangleColour || 'Custom shade' : bangleColour;
+      detailsPayload = {
+        colour: finalColour,
+        sideBangles: sideBanglesCount,
+        coverage: handOption
+      };
       detailsText =
         `• Colour of Bangles: ${finalColour}\n` +
         `• Side Bangles: ${sideBanglesCount}\n` +
         `• Set Coverage: ${handOption}\n` +
         `• Extra Note: "${customText || 'None'}"`;
     } else if (isCharacterArt) {
+      detailsPayload = {
+        favoriteCharacter: favoriteCharacter || 'Will share on WhatsApp',
+        aestheticStyle,
+        packSize
+      };
       detailsText =
         `• Favorite Character: ${favoriteCharacter || 'Will share on WhatsApp'}\n` +
         `• Aesthetic Style: ${aestheticStyle} (Please share best image on WhatsApp)\n` +
         `• Pack Option: ${packSize}\n` +
         `• Extra Note: "${customText || 'None'}"`;
     } else {
+      detailsPayload = {
+        preferredSize: customSize,
+        stoneChoice: selectedStone
+      };
       detailsText =
         `• Preferred Size: ${customSize}\n` +
         `• Crystal / Stone Choice: ${selectedStone}\n` +
         `• Inscription / Note: "${customText || 'None'}"`;
     }
+
+    await createCustomisationApi({
+      productName: targetName,
+      category: currentCategory,
+      details: detailsPayload,
+      note: customText
+    });
 
     const msg = encodeURIComponent(
       `Namaste Sriwani! I would like to request a custom order for "${targetName}":\n\n` +
