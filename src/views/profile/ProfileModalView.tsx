@@ -168,6 +168,9 @@ export const ProfileModalView: React.FC = () => {
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Studio Patron Profile"
         className="w-full max-w-xl bg-white shadow-2xl rounded-xs overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
@@ -181,6 +184,7 @@ export const ProfileModalView: React.FC = () => {
           </div>
           <button
             onClick={() => setIsProfileOpen(false)}
+            aria-label="Close Profile Modal"
             className="p-1 rounded-full hover:bg-gray-300 text-black transition-colors"
           >
             <X className="w-5 h-5" />

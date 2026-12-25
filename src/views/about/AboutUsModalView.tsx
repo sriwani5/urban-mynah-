@@ -17,6 +17,9 @@ export const AboutUsModalView: React.FC = () => {
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="About Us"
         className="relative w-full max-w-4xl bg-white shadow-2xl rounded-xs overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >

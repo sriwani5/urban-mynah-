@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { X, Search, ArrowRight } from 'lucide-react';
 import { useShopController } from '../../controllers/useShopController';
+import { formatCategoryLabel } from '../../models/productModel';
 
 export const SearchModalView: React.FC = () => {
   const {
@@ -78,7 +79,7 @@ export const SearchModalView: React.FC = () => {
               }}
               className="px-2.5 py-1 rounded-xs bg-[#F7F7F7] hover:bg-[#FDE7B8] hover:text-black whitespace-nowrap transition-colors"
             >
-              {cat}
+              {formatCategoryLabel(cat)}
             </button>
           ))}
         </div>

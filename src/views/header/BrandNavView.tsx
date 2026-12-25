@@ -1,5 +1,5 @@
 import React from 'react';
-import { CATEGORIES, CategoryType } from '../../models/productModel';
+import { CATEGORIES, CategoryType, formatCategoryLabel } from '../../models/productModel';
 import { useShopController } from '../../controllers/useShopController';
 
 export const BrandNavView: React.FC = () => {
@@ -53,7 +53,7 @@ export const BrandNavView: React.FC = () => {
                     : 'text-[#333333] hover:text-black hover:bg-[#F7F7F7]'
                 }`}
               >
-                {cat}
+                {formatCategoryLabel(cat)}
               </button>
             );
           })}

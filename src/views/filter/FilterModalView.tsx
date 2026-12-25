@@ -1,7 +1,7 @@
 import React from 'react';
 import { X, Check } from 'lucide-react';
 import { useShopController } from '../../controllers/useShopController';
-import { CATEGORIES, CategoryType, BadgeType } from '../../models/productModel';
+import { CATEGORIES, CategoryType, BadgeType, formatCategoryLabel } from '../../models/productModel';
 
 export const FilterModalView: React.FC = () => {
   const {
@@ -19,6 +19,9 @@ export const FilterModalView: React.FC = () => {
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Filter Creations"
         className="w-full max-w-lg bg-white shadow-2xl rounded-xs overflow-hidden animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
@@ -29,6 +32,7 @@ export const FilterModalView: React.FC = () => {
           </span>
           <button
             onClick={() => setIsFilterOpen(false)}
+            aria-label="Close Filter Modal"
             className="p-1 rounded-full hover:bg-gray-300 text-black transition-colors"
           >
             <X className="w-5 h-5" />
@@ -62,7 +66,7 @@ export const FilterModalView: React.FC = () => {
                       : 'bg-[#F5F5F5] text-gray-700 hover:bg-gray-200'
                   }`}
                 >
-                  {cat}
+                  {formatCategoryLabel(cat)}
                 </button>
               ))}
             </div>

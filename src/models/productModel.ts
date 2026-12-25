@@ -54,6 +54,11 @@ export const CATEGORIES: CategoryType[] = [
   'MISCELLANEOUS'
 ];
 
+export const formatCategoryLabel = (category: CategoryType | string): string => {
+  if (category === 'ACCESORIES') return 'ACCESSORIES';
+  return category;
+};
+
 export const CANVA_PRODUCTS: Product[] = [
 
   {
