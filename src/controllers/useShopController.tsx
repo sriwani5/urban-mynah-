@@ -318,11 +318,14 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const existingIndex = currentCart.findIndex(item => item.product.id === product.id);
 
       if (existingIndex > -1) {
-
         const updatedCart = [...currentCart];
-        updatedCart[existingIndex].quantity += quantity;
-        if (customNote) updatedCart[existingIndex].customNote = customNote;
-        if (selectedSize) updatedCart[existingIndex].selectedSize = selectedSize;
+        const existingItem = updatedCart[existingIndex];
+        updatedCart[existingIndex] = {
+          ...existingItem,
+          quantity: existingItem.quantity + quantity,
+          customNote: customNote || existingItem.customNote,
+          selectedSize: selectedSize || existingItem.selectedSize,
+        };
         return updatedCart;
       }
 
