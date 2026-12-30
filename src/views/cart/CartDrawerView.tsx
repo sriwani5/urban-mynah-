@@ -21,6 +21,8 @@ import {
   createOrderApi,
   fetchUpiConfigApi,
 } from '../../services/api';
+import { reverseGeocodeCoords } from '../../services/locationService';
+import { LocationMapPickerModal } from './LocationMapPickerModal';
 
 type DrawerStep = 'cart' | 'checkout' | 'upi_qr' | 'confirmed';
 
@@ -46,6 +48,7 @@ export const CartDrawerView: React.FC = () => {
   const [step, setStep] = useState<DrawerStep>('cart');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
+  const [isMapPickerOpen, setIsMapPickerOpen] = useState(false);
 
   useEffect(() => {
     if (isCartOpen && startCheckoutNow && cart.length > 0) {
@@ -194,97 +197,60 @@ export const CartDrawerView: React.FC = () => {
     }
 
     setIsLocating(true);
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        try {
-          const { latitude, longitude } = position.coords;
 
-          let formattedAddress = '';
-          let detectedCity = '';
-          let detectedPin = '';
+    const resolveCoordinates = async (position: GeolocationPosition) => {
+      try {
+        const { latitude, longitude, accuracy } = position.coords;
+        const resolved = await reverseGeocodeCoords(latitude, longitude);
+        setAddress(resolved.address);
+        if (resolved.city) setCity(resolved.city);
+        if (resolved.pincode) setPincode(resolved.pincode);
 
-          try {
-            const bdcRes = await fetch(
-              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
-            );
-            if (bdcRes.ok) {
-              const bdc = await bdcRes.json();
-              const parts = [
-                bdc.locality,
-                bdc.city,
-                bdc.principalSubdivision,
-                bdc.countryName,
-              ].filter(Boolean);
-              formattedAddress = Array.from(new Set(parts)).join(', ');
-              detectedCity = bdc.city || bdc.locality || '';
-              detectedPin = (bdc.postcode || '')
-                .toString()
-                .replace(/\D/g, '')
-                .slice(0, 6);
-            }
-          } catch {}
-
-          if (!detectedPin || !formattedAddress) {
-            try {
-              const osmRes = await fetch(
-                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&addressdetails=1`,
-                { headers: { Accept: 'application/json' } }
-              );
-              if (osmRes.ok) {
-                const osm = await osmRes.json();
-                const addr = osm?.address || {};
-                const streetParts = [
-                  addr.house_number,
-                  addr.road,
-                  addr.neighbourhood || addr.suburb,
-                  addr.state_district,
-                ].filter(Boolean);
-                if (streetParts.length > 0) {
-                  formattedAddress = streetParts.join(', ');
-                } else if (!formattedAddress && osm?.display_name) {
-                  formattedAddress = osm.display_name;
-                }
-                if (!detectedCity) {
-                  detectedCity =
-                    addr.city || addr.town || addr.village || addr.county || '';
-                }
-                if (!detectedPin) {
-                  detectedPin = (addr.postcode || '')
-                    .toString()
-                    .replace(/\D/g, '')
-                    .slice(0, 6);
-                }
-              }
-            } catch {}
-          }
-
-          if (!formattedAddress) {
-            formattedAddress = `Lat ${latitude.toFixed(5)}, Lng ${longitude.toFixed(5)}`;
-          }
-
-          setAddress(formattedAddress);
-          if (detectedCity) setCity(detectedCity);
-          if (detectedPin) setPincode(detectedPin);
-          showToast('Current location added to shipping address!');
-        } catch {
-          showToast('Unable to fetch address details. Please type manually.');
-        } finally {
-          setIsLocating(false);
-        }
-      },
-      (geoError) => {
-        setIsLocating(false);
-        if (geoError.code === geoError.PERMISSION_DENIED) {
+        if (accuracy && accuracy > 1000) {
           showToast(
-            'Location access blocked. Please allow location in browser settings.'
+            'Approximate area detected — please verify or fine-tune on the map.'
           );
         } else {
-          showToast(
-            'Could not detect location right now. Please enter address manually.'
-          );
+          showToast('Precise location added to shipping address!');
         }
+      } catch {
+        showToast('Unable to fetch address details. Please type manually.');
+      } finally {
+        setIsLocating(false);
+      }
+    };
+
+    const handleGeoFailure = (geoError: GeolocationPositionError) => {
+      setIsLocating(false);
+      if (geoError.code === geoError.PERMISSION_DENIED) {
+        showToast(
+          'Location access blocked. Please allow location in browser settings.'
+        );
+      } else {
+        showToast(
+          'Could not detect location right now. Please enter address manually.'
+        );
+      }
+    };
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        void resolveCoordinates(pos);
       },
-      { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 }
+      (highAccError) => {
+        if (highAccError.code === highAccError.PERMISSION_DENIED) {
+          handleGeoFailure(highAccError);
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (fallbackPos) => {
+            void resolveCoordinates(fallbackPos);
+          },
+          handleGeoFailure,
+          { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+        );
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
   };
 
@@ -540,21 +506,30 @@ export const CartDrawerView: React.FC = () => {
               </div>
 
               <div>
-                <div className="flex items-center justify-between gap-2 mb-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                   <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-600">
                     Shipping Address
                   </label>
-                  <button
-                    type="button"
-                    onClick={handleUseCurrentLocation}
-                    disabled={isLocating}
-                    className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#1C1C1A] hover:underline disabled:opacity-50"
-                  >
-                    <MapPin className="w-3 h-3" />
-                    <span>
-                      {isLocating ? 'Detecting...' : 'Use Current Location'}
-                    </span>
-                  </button>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setIsMapPickerOpen(true)}
+                      className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#1C1C1A] hover:underline"
+                    >
+                      <MapPin className="w-3 h-3" />
+                      <span>Pick on Map</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleUseCurrentLocation}
+                      disabled={isLocating}
+                      className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-gray-600 hover:text-black hover:underline disabled:opacity-50"
+                    >
+                      <span>
+                        {isLocating ? 'Detecting...' : 'Use GPS'}
+                      </span>
+                    </button>
+                  </div>
                 </div>
                 <textarea
                   required
@@ -787,6 +762,17 @@ export const CartDrawerView: React.FC = () => {
           </div>
         )}
       </div>
+
+      <LocationMapPickerModal
+        isOpen={isMapPickerOpen}
+        onClose={() => setIsMapPickerOpen(false)}
+        onConfirm={(loc) => {
+          setAddress(loc.address);
+          if (loc.city) setCity(loc.city);
+          if (loc.pincode) setPincode(loc.pincode);
+          showToast('Pinned location added to shipping address!');
+        }}
+      />
     </div>
   );
 };
